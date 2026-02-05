@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Austin Stanford — Project Management Portfolio</title>
+  <meta name="description" content="One-page project management portfolio for Austin Stanford. Projects, visuals, and templates." />
+  <style>
+    :root{
+      --bg:#0b0f14;--bg2:#0e141b;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.04);
+      --text:rgba(255,255,255,.92);--muted:rgba(255,255,255,.70);--line:rgba(255,255,255,.12);
+      --pill:rgba(255,255,255,.10);--shadow:0 18px 60px rgba(0,0,0,.55);
+      --radius:18px;--radius2:14px;--accent:rgba(255,255,255,.92);
+      --focus:rgba(255,255,255,.25);
+    }
+    [data-theme="light"]{
+      --bg:#f7f8fb;--bg2:#ffffff;--card:rgba(0,0,0,.04);--card2:rgba(0,0,0,.03);
+      --text:rgba(0,0,0,.88);--muted:rgba(0,0,0,.62);--line:rgba(0,0,0,.10);
+      --pill:rgba(0,0,0,.05);--shadow:0 18px 60px rgba(0,0,0,.10);
+      --accent:rgba(0,0,0,.88);--focus:rgba(0,0,0,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(1200px 900px at 20% 0%, rgba(255,255,255,.10), transparent 55%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1060px;margin:0 auto;padding:22px 16px 72px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(to bottom, color-mix(in srgb, var(--bg) 92%, transparent), color-mix(in srgb, var(--bg) 68%, transparent));
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);padding:12px 0;
+    }
+    .brand{display:flex;flex-direction:column;line-height:1.1}
+    .brand b{font-size:14px;letter-spacing:.2px}
+    .brand span{font-size:12px;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .nav a,.chip{
+      font-size:12px;padding:9px 12px;border:1px solid var(--line);
+      border-radius:999px;background:color-mix(in srgb, var(--bg2) 72%, transparent);
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .nav a:hover,.chip:hover{background:color-mix(in srgb, var(--bg2) 90%, transparent);transform:translateY(-1px)}
+    .chip{cursor:pointer;user-select:none}
+    .hero{
+      margin-top:18px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);
+      background:linear-gradient(135deg, color-mix(in srgb, var(--bg2) 92%, transparent), color-mix(in srgb, var(--bg2) 70%, transparent));
+      box-shadow:var(--shadow);
+      transform:translateY(6px);opacity:0;animation:rise .65s ease forwards;
+    }
+    @keyframes rise{to{transform:translateY(0);opacity:1}}
+    .hero h1{margin:0 0 10px;font-size:34px;letter-spacing:-0.6px}
+    .hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:82ch}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
+      border:1px solid var(--line);background:color-mix(in srgb, var(--bg2) 78%, transparent);
+      font-size:12.5px;transition:transform .18s ease, background .18s ease;
+    }
+    .btn:hover{background:color-mix(in srgb, var(--bg2) 92%, transparent);transform:translateY(-1px)}
+    .btn.primary{border-color:color-mix(in srgb, var(--accent) 28%, var(--line));}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .pill{
+      font-size:12px;color:var(--muted);padding:8px 10px;border-radius:999px;
+      background:var(--pill);border:1px solid var(--line)
+    }
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .badge{
+      font-size:12px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);
+      background:linear-gradient(180deg, color-mix(in srgb, var(--bg2) 85%, transparent), color-mix(in srgb, var(--bg2) 70%, transparent));
+      color:var(--muted)
+    }
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+    .card{
+      grid-column:span 12;padding:18px;border-radius:var(--radius2);border:1px solid var(--line);
+      background:var(--card);transform:translateY(10px);opacity:0;
+    }
+    .card.reveal{animation:fadeUp .55s ease forwards}
+    @keyframes fadeUp{to{transform:translateY(0);opacity:1}}
+    .card h2{margin:0 0 10px;font-size:16px}
+    .card h3{margin:16px 0 8px;font-size:13.5px;color:color-mix(in srgb, var(--text) 92%, transparent)}
+    .muted{color:var(--muted);font-size:13px;line-height:1.55}
+    .kvs{display:grid;grid-template-columns:160px 1fr;gap:8px 14px;margin-top:10px}
+    .kvs div{font-size:13px;color:var(--muted)}
+    .kvs b{color:var(--text);font-weight:600}
+    ul{margin:8px 0 0 18px;color:var(--muted)}
+    li{margin:6px 0}
+    .two{grid-column:span 12}
+    @media(min-width:900px){
+      .two{grid-column:span 6}
+      .hero h1{font-size:42px}
+    }
+    .viz{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--card2)}
+    .sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .footer{
+      margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+      color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between
+    }
+    .small{font-size:12px;color:var(--muted)}
+    .form{
+      display:grid;gap:10px;margin-top:10px
+    }
+    input,textarea{
+      width:100%;padding:12px 12px;border-radius:12px;border:1px solid var(--line);
+      background:color-mix(in srgb, var(--bg2) 80%, transparent);color:var(--text);
+      outline:none;font-size:13px
+    }
+    input:focus,textarea:focus{border-color:var(--focus)}
+    textarea{min-height:110px;resize:vertical}
+    .formrow{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:900px){.formrow{grid-template-columns:1fr 1fr}}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <b>Austin Stanford</b>
+        <span>Project Coordinator • Conway, AR</span>
+      </div>
+      <div class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#templates">Templates</a>
+        <a href="#contact">Contact</a>
+            <span class="chip" id="themeToggle" role="button" aria-label="Toggle theme">🌓 Theme</span>
+      <span class="chip" id="copyLink" role="button" aria-label="Copy site link">🔗 Copy Link</span>
+    </div>
+
+    <section class="hero" id="top">
+      <h1>Project Management Portfolio</h1>
+      <p>
+        I’m transitioning into Project Management with strengths in coordination, scheduling, risk management,
+        process improvement, and stakeholder communication. Below are three portfolio-ready projects (realistic,
+        recruiter-friendly) plus supporting visuals and templates.
+      </p>
+      <div class="cta">
+        <!-- Replace the # links below with your hosted files (Google Drive/Notion/GitHub) -->
+        <a class="btn" href="Austin_Stanford_Complete_PM_Portfolio.pdf" title="Download PDF portfolio">📄 Download PDF Portfolio</a>
+        <a class="btn" href="Austin_Stanford_Project_Management_Resume.docx" title="Download resume">🧾 Download Resume</a>
+        <a class="btn" href="#contact">✉️ Contact</a>
+      </div>
+
+      <div class="badges">
+        <span class="badge">CAPM: In Progress</span>
+        <span class="badge">Project Coordinator Ready</span>
+        <span class="badge">Portfolio + Visuals Included</span>
+      </div>
+
+      <div class="pillrow">
+        <span class="pill">Scheduling • Gantt</span>
+        <span class="pill">Risk Registers</span>
+        <span class="pill">Status Reporting</span>
+        <span class="pill">Process Improvement</span>
+        <span class="pill">Agile & Waterfall Fundamentals</span>
+      </div>
+    </section>
+
+    <section class="grid" id="projects">
+      <div class="card two">
+        <h2>Project 1 — Workflow Improvement Initiative</h2>
+        <p class="muted">Goal: Reduce delays and improve workflow visibility through better tracking and communication.</p>
+        
+        <div class="kvs">
+          <div><b>Name</b></div><div>Austin Stanford</div>
+          <div><b>Email</b></div><div><a href="mailto:Austin.stanford01@gmail.com">Austin.stanford01@gmail.com</a></div>
+          <div><b>Phone</b></div><div><a href="tel:+15015360418">501-536-0418</a></div>
+          <div><b>LinkedIn</b></div><div><span class="muted">Add your link here</span></div>
+        </div>
+
+        <h3 style="margin-top:16px;">Quick Message</h3>
+        <form class="form" id="contactForm">
+          <div class="formrow">
+            <div>
+              <input type="text" id="fromName" placeholder="Your name" required />
+            </div>
+            <div>
+              <input type="email" id="fromEmail" placeholder="Your email" required />
+            </div>
+          </div>
+          <textarea id="message" placeholder="Write a message…" required></textarea>
+          <button class="btn primary" type="submit">✉️ Send Email</button>
+          <div class="hint">This opens your email app with the message pre-filled (no server needed).</div>
+        </form>
+
+      </div>
+    </section>
+
+    <div class="footer">
+      <span>© 2026 Austin Stanford</span>
+      <span>Built as a one-page PM portfolio site</span>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle (stores preference)
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle?.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme');
+      const next = (cur === 'light') ? '' : 'light';
+      if (next) root.setAttribute('data-theme', next);
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('theme', next || '');
+    });
+
+    // Copy link button
+    const copyBtn = document.getElementById('copyLink');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = '✅ Copied';
+        setTimeout(()=>copyBtn.textContent='🔗 Copy Link', 1200);
+      } catch(e) {
+        alert('Copy not supported here — you can copy from the address bar.');
+      }
+    });
+
+    // Scroll reveal for cards
+    const cards = [...document.querySelectorAll('.card')];
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((en)=>{
+        if(en.isIntersecting){
+          en.target.classList.add('reveal');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(c=>io.observe(c));
+
+    // Contact form -> mailto
+    const form = document.getElementById('contactForm');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('fromName').value.trim();
+      const email = document.getElementById('fromEmail').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Project Management Portfolio Inquiry');
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}\n\n— Sent from the portfolio site`);
+      window.location.href = `mailto:Austin.stanford01@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+
+</body>
+</html>
